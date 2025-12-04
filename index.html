@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style type="text/css">
+        body{
+            min-height: 100vh;
+            background: linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%) ;
+
+        }
+        .card{
+           border: none;
+           backdrop-filter: blur(10px);
+           background: rgba(255,255,255,.95);
+        }
+        .form-control:focus{
+         box-shadow:0 0 0 3px  rgba(13,110,253,.2);
+        }
+        .list-group-item{
+            border-left: 4px soild transparent;
+            transition: all 0,3s ease;
+        }
+        .list-group-item:hover{
+            transform:translate(5px)
+        }
+        .list-group-tem-primary{
+            border-left-color: #0d6efd;
+        }
+        .list-group-tem-success{
+            border-left-color: #198754;
+        }
+        .list-group-tem-warning{
+            border-left-color: #ffc107;
+        }
+        .list-group-tem-danger{
+            border-left-color: #dc3545;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg rounded-4">
+                    <div class="card-body p-5">
+                        <h1 class="center mb-4 fw-4 text-primary"></h1> BMI Calculator</h1>
+                        <p class="text-center text-muted mb-4" your Body Mass Index to Check if you are at a healthy weight</p>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="p-4 bg-light rounded-3">
+                                 <div class="form-floating mb-3">
+                                <input type="number" class="form-control rounded-3" id="weight" placeholder="Weight" step="0.1">
+                                <label class="text muted">Weight (kg)</label>
+                                 </div>   
+                                </div>
+                                 <div class="form-floating mb-4">
+                                <input type="number" class="form-control rounded-3" id="height" placeholder="Height" step="0.01">
+                                <label class="text muted">Height (m)</label>
+                                 </div>  
+                                 <button class="btn btn-primary w-100 py-3 rounded-3 mb-3"> Calculate BMI</button> 
+                                 <div id="result" class="alert d-none rounded-3"></div>
+                                
+                            </div>
+                            <div class="col-md-6">
+                             <div class="bg-light rounded-3 p-4"></div>
+                             <h5 class="mb-3 text-dark">BMI Categories</h5>
+                             <div class="list-group shadow-sm">
+                                <div class="list-group-item list-group-item-primary d-flex justify-content-between align-itens-center
+                                ">
+                            <span>Underweight</span>
+                        <span class="badge bg-primary rounded-pill">&lt; 18.5</span>
+                    </div>
+                     <div class="list-group-item list-group-item-successd-flex justify-content-between align-itens-center
+                                ">
+                            <span>Normalweight</span>
+                        <span class="badge bg-success rounded-pill">18.5-24.9</span>
+                    </div>
+                     <div class="list-group-item list-group-item-warning d-flex justify-content-between align-itens-center
+                                ">
+                            <span>Overweight</span>
+                        <span class="badge bg-warning rounded-pill">25-29.9</span>
+                    </div>
+                     <div class="list-group-item list-group-item-danger d-flex justify-content-between align-itens-center
+                                ">
+                            <span>Obesity</span>
+                        <span class="badge bg-danger rounded-pill">> 30</span>
+                    </div>
+                             </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+     function calculateBMI(){
+        const weight =parseFloat(document.grtElementById('weight').value);
+        const height =parseFloat(document.grtElementById('height').value);
+        const resultDiv=document.getElementById('result');
+
+        resultDiv.classList.remove('d-none','alert-primary','alert-success','alert-warning','alert-danger');
+        if(!weight|| !height|| height<=0 ||weight<=0){
+            resultDiv.classList.add('alert-danger');
+            resultDiv.innerHTML = '<strong>Error !</strong>Please enter valid weight and height';
+            return;
+            resultDiv.classList.remove('d-none')
+          
+
+        }
+        const bmi =(weight/(height=height)).tofixed(1);
+        let category ='';
+        let alertclass ='';
+
+        if(bmi<18.5){
+            category ='Underweight'
+            alertclass = 'alert-primary'
+
+        }else if(bmi <24.9){
+             if(bmi<18.5){
+            category ='Normalweight'
+            alertclass = 'alert-success'
+
+        }else if(bmi <29.9){
+          if(bmi<18.5){
+            category ='Overweight'
+            alertclass = 'alert-warning'
+
+        }else{
+           
+            category ='Obesity'
+            alertclass = 'alert-danger'
+        }
+
+        }else{
+
+        }  
+        resultDiv.classList.add(alertClass);
+        resultDiv.innerHTML = `
+         <strong>Your BMI : </strong>${bmi}
+         <br>
+         <strong>Category: <?\/strong>${category}
+            `;
+        }
+        }
+
+    </script>
+    
+</body>
+</html>
